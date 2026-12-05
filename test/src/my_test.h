@@ -5,6 +5,13 @@
 
 #pragma once
 
+// The matching, profile-generated API is authoritative; EGP omits networking.
+#if __has_include(<godot_cpp/classes/multiplayer_api.hpp>) && __has_include(<godot_cpp/classes/multiplayer_peer.hpp>)
+#define EGP_CPP_TEST_HAS_MULTIPLAYER 1
+#else
+#define EGP_CPP_TEST_HAS_MULTIPLAYER 0
+#endif
+
 // We don't need windows.h in this test plugin but many others do, and it can
 // lead to annoying situations due to the ton of macros it defines.
 // So we include it and make sure CI warns us if we use something that conflicts
@@ -88,7 +95,9 @@ private:
 	Vector2 custom_position;
 	Vector3 property_from_list;
 	Vector2 dprop[3];
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 	int last_rpc_arg = 0;
+#endif
 
 	const bool object_instance_binding_set_by_parent_constructor;
 	bool has_object_instance_binding() const;
@@ -187,9 +196,11 @@ public:
 	Variant test_variant_iterator(const Variant &p_input);
 
 	// RPC
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 	void test_rpc(int p_value);
 	void test_send_rpc(int p_value);
 	int return_last_rpc_arg();
+#endif
 
 	void callable_bind();
 

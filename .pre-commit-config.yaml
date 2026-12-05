@@ -19,10 +19,10 @@ repos:
     hooks:
       - id: ruff
         args: [--fix]
-        files: (\.py|SConstruct)$
+        files: \.py$
         types_or: [text]
       - id: ruff-format
-        files: (\.py|SConstruct)$
+        files: \.py$
         types_or: [text]
 
   - repo: https://github.com/pre-commit/mirrors-mypy

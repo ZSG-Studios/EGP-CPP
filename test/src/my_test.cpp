@@ -9,8 +9,10 @@
 
 #include <godot_cpp/classes/global_constants.hpp>
 #include <godot_cpp/classes/label.hpp>
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 #include <godot_cpp/classes/multiplayer_api.hpp>
 #include <godot_cpp/classes/multiplayer_peer.hpp>
+#endif
 #include <godot_cpp/classes/os.hpp>
 #include <godot_cpp/classes/scene_tree.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
@@ -113,6 +115,7 @@ int MyTestMain::def_args(int p_a, int p_b) {
 }
 
 void MyTestMain::_notification(int p_what) {
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 	if (p_what == NOTIFICATION_READY) {
 		Dictionary opts;
 		opts["rpc_mode"] = MultiplayerAPI::RPC_MODE_AUTHORITY;
@@ -121,6 +124,7 @@ void MyTestMain::_notification(int p_what) {
 		opts["channel"] = 0;
 		rpc_config("test_rpc", opts);
 	}
+#endif
 	//UtilityFunctions::print("Notification: ", String::num(p_what));
 }
 
@@ -250,9 +254,11 @@ void MyTestMain::_bind_methods() {
 
 	ClassDB::bind_method(D_METHOD("test_variant_iterator", "input"), &MyTestMain::test_variant_iterator);
 
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 	ClassDB::bind_method(D_METHOD("test_rpc", "value"), &MyTestMain::test_rpc);
 	ClassDB::bind_method(D_METHOD("test_send_rpc", "value"), &MyTestMain::test_send_rpc);
 	ClassDB::bind_method(D_METHOD("return_last_rpc_arg"), &MyTestMain::return_last_rpc_arg);
+#endif
 
 	ClassDB::bind_method(D_METHOD("def_args", "a", "b"), &MyTestMain::def_args, DEFVAL(100), DEFVAL(200));
 	ClassDB::bind_method(D_METHOD("callable_bind"), &MyTestMain::callable_bind);
@@ -680,6 +686,7 @@ Variant MyTestMain::test_variant_iterator(const Variant &p_input) {
 	return output;
 }
 
+#if EGP_CPP_TEST_HAS_MULTIPLAYER
 void MyTestMain::test_rpc(int p_value) {
 	last_rpc_arg = p_value;
 }
@@ -691,6 +698,7 @@ void MyTestMain::test_send_rpc(int p_value) {
 int MyTestMain::return_last_rpc_arg() {
 	return last_rpc_arg;
 }
+#endif
 
 void MyTestMain::callable_bind() {
 	Callable c = Callable(this, "emit_custom_signal").bind("bound", 11);

@@ -1,18 +1,16 @@
-name: Save Godot build cache
-description: Save Godot build cache.
+name: Save EGP xmake cache
+description: Save an explicitly isolated xmake cache; no legacy build cache.
 inputs:
   cache-name:
-    description: The cache base name (job name by default).
     default: ${{ github.job }}
-  scons-cache:
-    description: The SCons cache path.
-    default: ${{ github.workspace }}/.scons-cache/
-
+    description: Cache namespace
+  xmake-cache:
+    required: true
+    description: Caller-owned xmake cache path
 runs:
   using: composite
   steps:
-    - name: Save SCons cache directory
-      uses: actions/cache/save@v6
+    - uses: actions/cache/save@v6
       with:
-        path: ${{ inputs.scons-cache }}
-        key: ${{ inputs.cache-name }}-${{ env.GODOT_BASE_BRANCH }}-${{ github.ref }}-${{ github.sha }}
+        path: ${{ inputs.xmake-cache }}
+        key: ${{ inputs.cache-name }}-${{ runner.os }}-${{ github.ref }}-${{ github.sha }}
