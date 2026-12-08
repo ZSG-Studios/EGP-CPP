@@ -23,14 +23,14 @@ Use the matching EGP 4.8 engine API and precision. A matching version string alo
 
 ```sh
 xmake f -p linux -a x86_64 -m debug --egp_generated_root="$PWD/.egp-data/tests/cpp/.egp-data" --egp_editor=/absolute/verified/editor
-xmake build -j2 egp-cpp
-xmake build -j2 egp-cpp-tutorial
-xmake build -j2 egp-cpp-tests
+xmake build -j32 egp-cpp
+xmake build -j32 egp-cpp-tutorial
+xmake build -j32 egp-cpp-tests
 ```
 
 `egp-cpp` builds the addon profile union. `egp-cpp-tutorial` produces a separate Sprite2D-capable archive; `egp-cpp-tests` compiles/links the existing extension fixtures and does not run their GDScript suite. Explicit profile consumers require a verified editor/API and do not implicitly build an engine or SDK. An existing matching dump may be selected with `--egp_api=/absolute/extension_api.json`.
 
-All generated headers, archives and receipts stay beneath the selected `.egp-data` root. Windows x64 uses its compiler/SDK and MT CRT; Windows/macOS acceptance remains separate. Android/iOS/web/visionOS/x86_32 legacy profiles are unsupported. See [GDE xmake contract](../xmake/README.md) for inherited include/define/archive contracts and class exclusions.
+All generated headers, archives and receipts stay beneath the selected `.egp-data` root. Windows x64 uses its compiler/SDK and MT CRT; Windows and Linux acceptance remain separate. macOS/Android/iOS/web/visionOS/x86_32 legacy profiles are unsupported. See [GDE xmake contract](../xmake/README.md) for inherited include/define/archive contracts and class exclusions.
 
 ## Contributing
 
