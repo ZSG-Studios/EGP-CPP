@@ -15,6 +15,8 @@ This repository contains the  *C++ bindings* for the [**Godot Engine**](https://
 
 ## Versioning
 
+EGP-CPP is the C++ GDExtension binding fork used by [EnhancedGodotProject](https://github.com/ZSG-Studios/EnhancedGodotProject) 0.1 for Windows x64 and Linux x86_64. Bindings are generated from the matching EGP engine API, so EGP-GDE addons and your own native extensions compile against exactly the engine they load into.
+
 This EGP fork retains upstream C++ bindings and generic generators. Its first-party build entrypoint is the integration workspace `xmake.lua`; the legacy first-party CMake/SCons backends have been retired. Vendor source and product metadata remain unchanged.
 
 ## Compatibility
@@ -34,8 +36,12 @@ All generated headers, archives and receipts stay beneath the selected `.egp-dat
 
 ## Contributing
 
-We greatly appreciate help in maintaining and extending this project. If you
-wish to help out, please visit the [godot-cpp section of the Contributing docs](https://contributing.godotengine.org/en/latest/development/other/godot-cpp.html).
+EGP-CPP contributions follow the EnhancedGodotProject [contributing guide](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/CONTRIBUTING.md) and [AI policy](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/AI-POLICY.md):
+- AI tools may write code and open pull requests.
+- Every AI-assisted commit must be useful and disclosed.
+- A human maintainer reviews every line before merge.
+
+This fork tracks godot-cpp `master` under EGP's [upstream sync policy](https://github.com/ZSG-Studios/EnhancedGodotProject/blob/main/UPSTREAM-SYNC.md). Keep edits to upstream files minimal. Fixes that also apply to godot-cpp are best proposed upstream through the [godot-cpp section of the Contributing docs](https://contributing.godotengine.org/en/latest/development/other/godot-cpp.html).
 
 ## Getting started
 
